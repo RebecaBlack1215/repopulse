@@ -17,7 +17,12 @@ async function loadSample() {
     if (!response.ok) throw new Error("HTTP " + response.status);
 
     const { owner, name } = await response.json();
-    if (!owner || !name) throw new Error("저장소 정보 누락");
+    const isNonEmptyString = (value) =>
+      typeof value === "string" && value.trim().length > 0;
+
+    if (!isNonEmptyString(owner) || !isNonEmptyString(name)) {
+      throw new Error("owner와 name은 공백이 아닌 문자를 포함한 문자열이어야 합니다.");
+    }
 
     repository.textContent = owner + " / " + name;
     statusText.textContent = "샘플 데이터 연결 성공";
