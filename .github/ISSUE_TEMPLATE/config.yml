@@ -1,0 +1,18 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: "❓ 기술 질문 및 답변"
+    url: https://github.com/RebecaBlack1215/repopulse/discussions/categories/q-a
+    about: "프로그램 사용법 및 기술적인 질문을 등록하세요."
+
+  - name: "💭 새로운 아이디어 제안"
+    url: https://github.com/RebecaBlack1215/repopulse/discussions/categories/ideas
+    about: "새로운 아이디어를 제안하고 자유롭게 토론하세요."
+
+  - name: "📢 프로젝트 공지사항"
+    url: https://github.com/RebecaBlack1215/repopulse/discussions/categories/announcements
+    about: "프로젝트의 주요 소식과 변경 사항을 확인하세요."
+
+  - name: "📖 프로젝트 사용 설명서"
+    url: https://github.com/RebecaBlack1215/repopulse/blob/main/README.md
+    about: "프로젝트 소개와 개발 로드맵을 확인하세요."
