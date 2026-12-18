@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoPulse · 로컬 미리보기</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#5744dc"/>
+          <path d="M6 19h6l4-10 5 18 3-8h6" fill="none" stroke="white"
+                stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        RepoPulse
+      </h1>
+      <span class="tag">로컬 미리보기</span>
+    </header>
+
+    <section aria-label="샘플 저장소">
+      <p class="label">GitHub 저장소</p>
+      <h2 id="repository">샘플 데이터</h2>
+      <svg class="branches" viewBox="0 0 520 94" fill="none" stroke-width="3" aria-hidden="true">
+        <g stroke="#aea4f8">
+          <path d="M0 25H520"/>
+          <g fill="white">
+            <circle cx="40" cy="25" r="7"/>
+            <circle cx="244" cy="25" r="7"/>
+            <circle cx="370" cy="25" r="7"/>
+            <circle cx="486" cy="25" r="7"/>
+          </g>
+        </g>
+        <g stroke="#5744dc">
+          <path d="M126 25C180 25 154 71 212 71H430"/>
+          <circle cx="126" cy="25" r="7" fill="#5744dc"/>
+          <circle cx="244" cy="71" r="7" fill="white"/>
+          <circle cx="334" cy="71" r="7" fill="white"/>
+          <circle cx="430" cy="71" r="15" fill="#e5e0ff" stroke="none"/>
+          <circle cx="430" cy="71" r="7" fill="#5744dc"/>
+        </g>
+      </svg>
+      <div class="check">
+        <p id="status" role="status">샘플 데이터 확인 중…</p>
+        <button id="retry" type="button" hidden>다시 확인</button>
+      </div>
+    </section>
+
+    <footer>
+      <code>data/sample.json</code>
+      <a href="https://github.com/RebecaBlack1215/repopulse/issues/6">이슈 #6 보기 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

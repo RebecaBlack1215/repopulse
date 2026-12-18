@@ -1,0 +1,9 @@
+{
+  "name": "repopulse",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "description": "GitHub Project Monitoring Dashboard",
+  "scripts": {
+    "test": "node --check js/app.js && node -e \"const repo = require('./data/sample.json'); require('node:assert/strict').ok(repo.owner && repo.name)\""
+  }
+}
