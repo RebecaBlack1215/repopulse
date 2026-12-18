@@ -1,0 +1,87 @@
+name: "💡 신규 기능 요청"
+description: "RepoPulse에 새로운 기능을 제안합니다."
+title: "[FEATURE] "
+labels:
+  - enhancement
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 신규 기능 요청
+
+        RepoPulse 개선을 위한 아이디어를 제안해 주세요.
+
+  - type: input
+    id: feature-name
+    attributes:
+      label: "기능 이름"
+      placeholder: "예시 - Excel 내보내기 기능"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "기능 분류"
+      multiple: true
+      options:
+        - Dashboard
+        - UI/UX
+        - GitHub API
+        - Statistics
+        - Automation
+        - Security
+        - Performance
+        - 기타
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "희망 우선순위"
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "현재 불편한 점"
+      description: "어떤 문제를 해결하고 싶으신가요?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "제안하는 해결 방법"
+      description: "원하는 기능을 구체적으로 설명해 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefits
+    attributes:
+      label: "기대 효과"
+      placeholder: "이 기능을 추가하면 어떤 점이 좋아지나요?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "참고 자료"
+      description: "참고 사이트, 이미지 또는 관련 Issue를 첨부해 주세요."
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "확인 사항"
+      options:
+        - label: "기존에 동일한 기능 요청이 있는지 확인했습니다."
+          required: true
