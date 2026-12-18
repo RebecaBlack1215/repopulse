@@ -1,0 +1,112 @@
+name: "📋 개발 업무 등록"
+description: "개발팀의 새로운 작업을 등록합니다."
+title: "[TASK] "
+labels:
+  - "type: feature"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 개발 업무 등록
+
+        작업 목표와 완료 조건을 명확하게 작성해 주세요.
+
+  - type: input
+    id: task-name
+    attributes:
+      label: "작업명"
+      placeholder: "예시 - Dashboard 검색 기능 구현"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "개발 영역"
+      options:
+        - Frontend
+        - API
+        - Automation
+        - Deployment
+        - Security
+        - Database
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "우선순위"
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: "목표 버전"
+      options:
+        - v0.1.0
+        - v0.2.0
+        - v0.3.0
+        - v1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: "작업 목표"
+      placeholder: "개발 목적과 요구사항을 작성하세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: "세부 작업 목록"
+      value: |
+        - [ ] 요구사항 분석
+        - [ ] 기능 구현
+        - [ ] 테스트
+        - [ ] 코드 리뷰
+        - [ ] 문서 업데이트
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "완료 조건"
+      placeholder: "어떤 상태가 되면 완료된 것으로 판단하나요?"
+    validations:
+      required: true
+
+  - type: input
+    id: related
+    attributes:
+      label: "관련 Issue"
+      placeholder: "예시 - #5"
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: "기술 참고 사항"
+      description: "관련 코드나 기술적인 내용을 입력하세요."
+      render: javascript
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "등록 전 확인"
+      options:
+        - label: "중복 작업 여부를 확인했습니다."
+          required: true
+        - label: "작업 범위를 확인했습니다."
+          required: true
