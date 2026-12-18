@@ -1,0 +1,88 @@
+name: "🐛 버그 신고"
+description: "RepoPulse에서 발생한 오류를 신고합니다."
+title: "[BUG] "
+labels:
+  - bug
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 버그 신고
+
+        오류를 해결할 수 있도록 아래 정보를 작성해 주세요.
+
+  - type: input
+    id: version
+    attributes:
+      label: "프로그램 버전"
+      placeholder: "예시 - v0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: "사용 브라우저"
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - Firefox
+        - Safari
+        - 기타
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "오류 심각도"
+      options:
+        - Critical - 프로그램 사용 불가
+        - High - 주요 기능 오류
+        - Medium - 일부 기능 오류
+        - Low - 경미한 화면 오류
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "오류 설명"
+      description: "어떤 문제가 발생했나요?"
+      placeholder: "발생한 오류를 설명해 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "오류 재현 방법"
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "예상 결과"
+      placeholder: "정상적으로 동작했을 때의 결과"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "스크린샷"
+      description: "필요한 경우 이미지를 첨부해 주세요."
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "확인 사항"
+      options:
+        - label: "기존에 동일한 버그 신고가 있는지 확인했습니다."
+          required: true
