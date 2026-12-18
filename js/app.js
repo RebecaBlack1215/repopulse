@@ -24,7 +24,7 @@ async function loadSample() {
     statusText.classList.add("ready");
   } catch {
     repository.textContent = "샘플 데이터";
-    statusText.textContent = "data/sample.json 파일의 위치와 내용을 확인해 주세요.";
+    statusText.textContent = "샘플 데이터를 불러오지 못했습니다. 파일을 확인한 후 다시 확인 버튼을 눌러 주세요.";
   } finally {
     retry.hidden = false;
     retry.disabled = false;
