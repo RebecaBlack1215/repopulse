@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RepoPulse · 로컬 미리보기</title>
+  <title>RepoPulse · 저장소 대시보드</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/app.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
+  <main class="dashboard" id="dashboard">
+    <header class="dashboard-header">
       <h1>
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
           <rect width="36" height="36" rx="10" fill="#5744dc"/>
@@ -19,40 +19,98 @@
         </svg>
         RepoPulse
       </h1>
-      <span class="tag">로컬 미리보기</span>
+      <span class="tag">저장소 대시보드</span>
     </header>
 
-    <section aria-label="샘플 저장소">
-      <p class="label">GitHub 저장소</p>
-      <h2 id="repository">샘플 데이터</h2>
-      <svg class="branches" viewBox="0 0 520 94" fill="none" stroke-width="3" aria-hidden="true">
-        <g stroke="#aea4f8">
-          <path d="M0 25H520"/>
-          <g fill="white">
-            <circle cx="40" cy="25" r="7"/>
-            <circle cx="244" cy="25" r="7"/>
-            <circle cx="370" cy="25" r="7"/>
-            <circle cx="486" cy="25" r="7"/>
+    <aside class="sidebar">
+      <nav aria-label="저장소 메뉴">
+        <a href="#dashboard" aria-current="page">대시보드</a> ·
+        <a href="https://github.com/RebecaBlack1215/repopulse/issues">Issues</a> ·
+        <a href="https://github.com/RebecaBlack1215/repopulse/pulls">Pull requests</a> ·
+        <a href="https://github.com/RebecaBlack1215/repopulse/actions">Actions</a> ·
+        <a href="https://github.com/RebecaBlack1215/repopulse/releases">Releases</a>
+      </nav>
+    </aside>
+
+    <div class="dashboard-content">
+      <section class="repo-info" aria-labelledby="repository">
+        <header>
+          <a href="https://github.com/RebecaBlack1215/repopulse">GitHub 저장소 ↗</a>
+          <span class="tag">기본 브랜치 <code>main</code></span>
+        </header>
+        <h2 id="repository">샘플 데이터</h2>
+        <div class="check">
+          <p id="status" role="status">샘플 데이터 확인 중…</p>
+          <button id="retry" type="button" hidden>다시 확인</button>
+        </div>
+      </section>
+
+      <!-- #9에서 카드 값을 sample.json에 연결합니다. -->
+      <section class="stats" aria-labelledby="stats-title">
+        <header>
+          <h2 id="stats-title">저장소 통계</h2>
+          <span class="tag"><time datetime="2026-12-18">2026.12.18</time> 기준 · 예시</span>
+        </header>
+        <div class="check stats-grid">
+          <div class="stat-card">
+            <p class="label">전체 커밋</p>
+            <strong id="commit-count">10</strong>
+          </div>
+          <div class="stat-card">
+            <p class="label">열린 이슈</p>
+            <strong id="issue-count">8</strong>
+          </div>
+          <div class="stat-card">
+            <p class="label">병합된 PR</p>
+            <strong id="pr-count">1</strong>
+          </div>
+          <div class="stat-card">
+            <p class="label">릴리스</p>
+            <strong id="release-count">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="activity-chart" aria-labelledby="chart-title">
+        <header>
+          <h2 id="chart-title">일별 커밋</h2>
+          <a href="https://github.com/RebecaBlack1215/repopulse/commits/main/">전체 이력 ↗</a>
+        </header>
+        <svg class="branches" id="commit-chart" viewBox="0 0 480 108" role="img"
+             aria-labelledby="chart-description">
+          <title id="chart-description">2026년 12월 17일 커밋 6개, 18일 커밋 4개</title>
+          <g fill="#eeebff">
+            <rect x="84" y="10" width="348" height="32" rx="8"/>
+            <rect x="84" y="66" width="348" height="32" rx="8"/>
           </g>
-        </g>
-        <g stroke="#5744dc">
-          <path d="M126 25C180 25 154 71 212 71H430"/>
-          <circle cx="126" cy="25" r="7" fill="#5744dc"/>
-          <circle cx="244" cy="71" r="7" fill="white"/>
-          <circle cx="334" cy="71" r="7" fill="white"/>
-          <circle cx="430" cy="71" r="15" fill="#e5e0ff" stroke="none"/>
-          <circle cx="430" cy="71" r="7" fill="#5744dc"/>
-        </g>
-      </svg>
-      <div class="check">
-        <p id="status" role="status">샘플 데이터 확인 중…</p>
-        <button id="retry" type="button" hidden>다시 확인</button>
-      </div>
-    </section>
+          <rect x="84" y="10" width="348" height="32" rx="8" fill="#5744dc"/>
+          <rect x="84" y="66" width="232" height="32" rx="8" fill="#099870"/>
+          <g fill="currentColor" font-size="20">
+            <text x="0" y="33">12/17</text>
+            <text x="0" y="89">12/18</text>
+            <text x="476" y="33" text-anchor="end">6</text>
+            <text x="476" y="89" text-anchor="end">4</text>
+          </g>
+        </svg>
+        <p class="label">프로젝트를 시작한 이틀 동안 main에 반영된 커밋입니다.</p>
+      </section>
+
+      <section class="recent-activity" aria-labelledby="activity-title">
+        <header>
+          <h2 id="activity-title">최근 활동</h2>
+          <time class="tag" datetime="2026-12-18">2026.12.18 기준</time>
+        </header>
+        <ul class="activity-list">
+          <li><a href="https://github.com/RebecaBlack1215/repopulse/issues/6">이슈 #6</a> · 프로젝트 기본 구조 작업 완료</li>
+          <li><a href="https://github.com/RebecaBlack1215/repopulse/pull/15">PR #15</a> · 첫 번째 개발 브랜치를 main에 병합</li>
+          <li><a href="https://github.com/RebecaBlack1215/repopulse/commit/20146b2">20146b2</a> · 저장소 정보 유효성 검사 강화</li>
+        </ul>
+      </section>
+    </div>
 
     <footer>
       <code>data/sample.json</code>
-      <a href="https://github.com/RebecaBlack1215/repopulse/issues/6">이슈 #6 보기 ↗</a>
+      <a href="https://github.com/RebecaBlack1215/repopulse/issues/7">이슈 #7 보기 ↗</a>
     </footer>
   </main>
 </body>
